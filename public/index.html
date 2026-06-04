@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도서 대여 신청 시스템</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>📚 프로그래밍 관련 책 판매 </h1>
+
+    <div class="book-list-container">
+        <h2 class="section-title">✨ 대여 가능 도서 안내</h2>
+        <div class="book-grid">
+            
+            <div class="book-card">
+                <div class="book-icon">🤖</div>
+                <div class="book-info">
+                    <h3 class="book-title">인공지능의 이해</h3>
+                    <p class="book-genre">전공 필수 / 컴퓨터공학</p>
+                    <p class="book-price">하루 <span>1,000원</span></p>
+                    <button class="preview-btn" onclick="openModal('인공지능의 이해')">미리보기</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-icon">💻</div>
+                <div class="book-info">
+                    <h3 class="book-title">웹프로그래밍</h3>
+                    <p class="book-genre">전공 선택 / 웹 개발</p>
+                    <p class="book-price">하루 <span>1,500원</span></p>
+                    <button class="preview-btn" onclick="openModal('웹프로그래밍')">미리보기</button>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-icon">📊</div>
+                <div class="book-info">
+                    <h3 class="book-title">데이터분석입문</h3>
+                    <p class="book-genre">교양 필수 / 데이터 과학</p>
+                    <p class="book-price">하루 <span>2,000원</span></p>
+                    <button class="preview-btn" onclick="openModal('데이터분석입문')">미리보기</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <form action="/rent" method="get">
+        <h2 class="form-title">📝 대여 신청서 작성</h2>
+        
+        <div class="form-group">
+            <label for="studentName">이름</label>
+            <input type="text" id="studentName" name="studentName" placeholder="이름을 입력하세요" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="bookName">도서명</label>
+            <input type="text" id="bookName" name="bookName" placeholder="위 안내된 도서명을 정확히 입력하세요" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="days">대여일수</label>
+            <input type="number" id="days" name="days" min="1" max="30" placeholder="대여할 일수를 입력하세요" required>
+            <small>📅 최소 1일 ~ 최대 30일까지 대여 가능</small>
+        </div>
+        
+        <button type="submit">대여 신청하기</button>
+    </form>
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">책 제목</h2>
+            <p id="modalBody">책 내용이 여기에 들어갑니다...</p>
+            <button onclick="closeModal()">닫기</button>
+        </div>
+    </div>
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">책 제목</h2>
+            <p id="modalBody">책 내용이 여기에 들어갑니다...</p>
+            <button onclick="closeModal()">닫기</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <a href="/my-library" class="library-btn">📚 내 서재 바로가기</a>
+</body>
+</html>

@@ -1,0 +1,236 @@
+/* ==================================================
+   1. 전체 페이지 레이아웃 및 배경 설정
+   ================================================== */
+   body {
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    /* 배경 이미지 설정 */
+    background-image: url('main-bg.webp'); 
+    background-size: cover;        
+    background-position: center;   
+    background-repeat: no-repeat;  
+    background-attachment: fixed;  
+    
+    margin: 0;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff; /* 전체 글자색 흰색 */
+    position: relative; 
+}
+
+/* 0.15 불투명도의 배경 가림막 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.15); 
+    z-index: -1; 
+}
+
+/* ==================================================
+   2. 타이틀 및 섹션 제목
+   ================================================== */
+h1 {
+    color: #ffffff;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.section-title {
+    font-size: 19px;
+    color: #f1f2f6;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+/* ==================================================
+   3. 도서 카드 (글래스모피즘)
+   ================================================== */
+.book-list-container { width: 100%; max-width: 780px; margin-bottom: 40px; }
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.book-icon { font-size: 34px; margin-right: 18px; background: rgba(255, 255, 255, 0.2); padding: 12px; border-radius: 10px; }
+.book-title { margin: 0 0 6px 0; font-size: 17px; color: #fff; }
+.book-genre { font-size: 13px; color: #dfe4ea; }
+.book-price { font-size: 14px; color: #fff; }
+.book-price span { color: #ff4757; font-weight: 700; }
+
+/* ==================================================
+   4. 대여 신청 폼
+   ================================================== */
+form {
+    background-color: rgba(44, 62, 80, 0.85);
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-title { font-size: 22px; color: #fff; margin-bottom: 30px; text-align: center; }
+.form-group { margin-bottom: 24px; }
+label { display: block; font-weight: 600; margin-bottom: 10px; color: #f1f2f6; }
+input[type="text"], input[type="number"] {
+    width: 100%; padding: 14px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.9); color: #333; box-sizing: border-box;
+}
+button[type="submit"] {
+    width: 100%; padding: 15px; background: linear-gradient(90deg, #3498db, #2980b9);
+    color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+}
+
+/* ==================================================
+   5. 결과창 스타일 (result-container)
+   ================================================== */
+.result-container {
+    background-color: rgba(44, 62, 80, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    margin: 40px auto;
+}
+
+.success-icon { font-size: 50px; margin-bottom: 15px; }
+.result-title { font-size: 24px; color: #fff; margin-bottom: 8px; }
+.result-subtitle { color: #dfe4ea; font-size: 15px; margin-bottom: 25px; }
+.result-divider { height: 1px; background: rgba(255, 255, 255, 0.15); margin: 20px 0; }
+.info-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.info-label { color: #a4b0be; }
+.info-value { color: #fff; font-weight: 600; }
+.total-price { color: #ff4757; font-size: 19px; font-weight: 800; }
+.btn-back {
+    display: inline-block; width: 100%; padding: 15px; background: #3498db; color: white;
+    text-decoration: none; border-radius: 10px; font-weight: 700; margin-top: 20px;
+}
+/* 모달 배경 - 화면 전체를 어둡게 */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10; 
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.6); /* 더 자연스러운 어두운색 */
+}
+
+/* 모달 컨텐츠 - 내용물 박스 */
+.modal-content {
+    background: #fff; 
+    margin: 10% auto; 
+    padding: 30px; 
+    width: 80%; 
+    max-width: 500px; 
+    border-radius: 15px; 
+    color: #333;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+    text-align: center;
+    max-height: 70vh; 
+    overflow-y: auto; 
+}
+
+/* 내용 텍스트 */
+#modalBody {
+    line-height: 1.6;
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* 닫기 버튼 */
+.close-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background: #c0392b;
+}
+
+/* 미리보기 버튼 (도서 카드용) */
+.preview-btn { 
+    margin-top: 10px; 
+    cursor: pointer; 
+    background: #2ecc71; 
+    border: none; 
+    padding: 8px 15px; 
+    color: white; 
+    border-radius: 5px; 
+    transition: background 0.3s;
+}
+
+.preview-btn:hover {
+    background: #27ae60;
+}
+/* 읽기 페이지 전용 스타일 */
+.read-container {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    color: #333;
+}
+
+.read-container h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #2ecc71;
+    padding-bottom: 10px;
+}
+
+.read-container p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+}
+/* 내 서재 버튼 스타일 */
+.library-btn {
+    display: block;
+    width: 200px;
+    margin: 30px auto;
+    padding: 15px;
+    background-color: #34495e; /* 묵직한 네이비 컬러 */
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.library-btn:hover {
+    background-color: #2c3e50;
+    transform: scale(1.05); /* 마우스 올리면 살짝 커짐 */
+}
